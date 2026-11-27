@@ -8,7 +8,7 @@ export const profile = {
   email: 'hugoplasencia94@gmail.com',
   github: 'HugoRB94',
   // Pon aquí la URL de tu perfil de LinkedIn para que aparezca el enlace.
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/hugo-rodr%C3%ADguez-barreiro-a447371b8',
   // Coloca tu foto en public/img/hugo.jpg. Si no existe, se muestran tus iniciales.
   photo: '/img/hugo.jpg',
 };

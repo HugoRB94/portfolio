@@ -65,6 +65,7 @@ const githubUrl = `https://github.com/${profile.github}`;
         <a class="btn primary" href="#work">{s.ctaWork} <span aria-hidden="true">↓</span></a>
         <a class="btn" href={`mailto:${profile.email}`}>{s.ctaContact}</a>
         <a class="btn ghost" href={githubUrl} rel="me">GitHub ↗</a>
+        {profile.linkedin && <a class="btn ghost" href={profile.linkedin} rel="me">LinkedIn ↗</a>}
       </div>
     </section>
 
