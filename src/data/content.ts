@@ -250,7 +250,6 @@ export const t = {
     skillsTitle: 'Herramientas',
     contactTitle: '¿Hablamos?',
     contactLead: 'Si tienes un puesto, un proyecto o una pregunta, escríbeme.',
-    footer: 'Hecho con Astro y publicado en Vercel.',
   },
   en: {
     htmlLang: 'en',
@@ -286,6 +285,5 @@ export const t = {
     skillsTitle: 'Toolkit',
     contactTitle: 'Let’s talk',
     contactLead: 'Got a role, a project or a question? Drop me a line.',
-    footer: 'Built with Astro, deployed on Vercel.',
   },
 } as const;
