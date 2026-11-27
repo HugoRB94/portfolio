@@ -248,7 +248,7 @@ export const t = {
     expTitle: 'Experiencia',
     eduTitle: 'Formación',
     skillsTitle: 'Herramientas',
-    contactTitle: '¿Hablamos?',
+    contactTitle: '¿Tomamos un café?',
     contactLead: 'Si tienes un puesto, un proyecto o una pregunta, escríbeme.',
   },
   en: {
@@ -283,7 +283,7 @@ export const t = {
     expTitle: 'Experience',
     eduTitle: 'Education',
     skillsTitle: 'Toolkit',
-    contactTitle: 'Let’s talk',
+    contactTitle: 'Fancy a coffee?',
     contactLead: 'Got a role, a project or a question? Drop me a line.',
   },
 } as const;
