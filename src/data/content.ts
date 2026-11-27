@@ -242,7 +242,7 @@ export const t = {
     hello: 'Hola, soy Hugo.',
     role: 'Desarrollador web',
     sides: [
-      { label: 'Código', text: 'Termino DAW y ya construyo herramientas reales con React, Node.js, MySQL y Python.' },
+      { label: 'Código', text: 'Estudiante de DAW. Me gusta llevar una idea de la base de datos a la pantalla y dejarla funcionando de verdad.' },
       { label: 'Negocio', text: 'Licenciado en ADE. Antes de escribir código, pregunto para qué sirve y a quién le ahorra tiempo.' },
     ],
     intro: 'Hago aplicaciones web que un equipo usa cada día: claras, rápidas y fáciles de mantener.',
@@ -277,7 +277,7 @@ export const t = {
     hello: 'Hi, I’m Hugo.',
     role: 'Web developer',
     sides: [
-      { label: 'Code', text: 'Finishing my web development diploma and already shipping real tools with React, Node.js, MySQL and Python.' },
+      { label: 'Code', text: 'Web development student. I like taking an idea from the database to the screen and leaving it working for real.' },
       { label: 'Business', text: 'Business graduate. Before writing code I ask what it’s for and whose time it saves.' },
     ],
     intro: 'I build web apps that teams use every day: clear, fast and easy to maintain.',
