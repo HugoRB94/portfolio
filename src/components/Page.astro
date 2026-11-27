@@ -191,7 +191,13 @@ const inIcon = '<svg class="brand" width="17" height="17" viewBox="0 0 24 24" fi
     <!-- CONTACTO -->
     <section id="contact" class="wrap section contact">
       <h2>{s.contactTitle}</h2>
-      <img class="cat" src="/img/thomas.webp" alt={lang === 'es' ? 'Thomas, mi gato, maullando' : 'Thomas, my cat, meowing'} title="Thomas" width="245" height="508" loading="lazy" />
+      <figure class="cat-row">
+        <img class="cat" src="/img/thomas.webp" alt={lang === 'es' ? 'Thomas, mi gato, maullando' : 'Thomas, my cat, meowing'} width="245" height="508" loading="lazy" />
+        <blockquote class="bubble">
+          <p>{s.catQuote}</p>
+          <cite>— {s.catSign}</cite>
+        </blockquote>
+      </figure>
       <p>{s.contactLead}</p>
       <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
       <div class="ctas center">
@@ -329,9 +335,19 @@ const inIcon = '<svg class="brand" width="17" height="17" viewBox="0 0 24 24" fi
   /* Contacto */
   .contact { text-align: center; padding-bottom: 40px; }
   .contact h2 { font-size: clamp(32px, 9.4vw, 96px); white-space: nowrap; }
-  .cat { display: block; width: 92px; height: auto; margin: 18px auto 0; filter: drop-shadow(0 10px 12px rgb(0 0 0 / .18)); transform-origin: 50% 100%; transition: transform .3s ease; }
+  .cat-row { display: flex; align-items: center; justify-content: center; gap: 22px; max-width: 620px; margin: 28px auto 8px; text-align: left; }
+  .cat { flex: none; width: 92px; height: auto; filter: drop-shadow(0 10px 12px rgb(0 0 0 / .18)); transform-origin: 50% 100%; transition: transform .3s ease; }
   .cat:hover { transform: rotate(-4deg) scale(1.05); }
-  @media (max-width: 680px) { .cat { width: 76px; } }
+  .bubble { position: relative; margin: 0; padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+  .bubble::before { content: ''; position: absolute; left: -9px; top: 50%; width: 16px; height: 16px; background: var(--surface); border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: translateY(-50%) rotate(45deg); }
+  .bubble p { margin: 0; font-size: 15.5px; line-height: 1.55; }
+  .bubble cite { display: block; margin-top: 10px; font-style: normal; font-size: 13px; font-weight: 600; color: var(--warm); }
+  @media (max-width: 680px) {
+    .cat-row { gap: 16px; }
+    .cat { width: 64px; }
+    .bubble { padding: 14px 16px; }
+    .bubble p { font-size: 14.5px; }
+  }
   .contact > p { color: var(--muted); font-size: 19px; margin: 16px 0 24px; }
   .mail { display: inline-block; font-family: var(--display); font-size: clamp(22px, 4.5vw, 44px); letter-spacing: -0.02em; text-decoration: none; border-bottom: 3px solid var(--warm); overflow-wrap: anywhere; }
   .mail:hover { color: var(--warm); }

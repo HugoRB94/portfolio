@@ -265,6 +265,8 @@ export const t = {
     skillsTitle: 'Herramientas',
     contactTitle: '¿Tomamos un café?',
     contactLead: 'Si tienes un puesto, un proyecto o una pregunta, escríbeme.',
+    catQuote: 'Miau. Traducción: llevo años supervisando su trabajo desde encima del teclado. Es constante, aprende rápido y nunca deja nada a medias (ni mi comida). Yo que vosotros, le escribía.',
+    catSign: 'Thomas · Jefe de control de calidad',
   },
   en: {
     htmlLang: 'en',
@@ -300,5 +302,7 @@ export const t = {
     skillsTitle: 'Toolkit',
     contactTitle: 'Fancy a coffee?',
     contactLead: 'Got a role, a project or a question? Drop me a line.',
+    catQuote: 'Meow. Translation: I’ve been supervising his work from on top of the keyboard for years. He’s consistent, learns fast and never leaves anything half done (not even my dinner). If I were you, I’d drop him a line.',
+    catSign: 'Thomas · Head of Quality Control',
   },
 } as const;
