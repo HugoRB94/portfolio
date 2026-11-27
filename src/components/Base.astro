@@ -20,8 +20,8 @@ const site = Astro.site ?? new URL('https://example.com');
     <link rel="alternate" hreflang="es" href={new URL('/', site)} />
     <link rel="alternate" hreflang="en" href={new URL('/en/', site)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e8f3fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a2742" media="(prefers-color-scheme: dark)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -42,13 +42,13 @@ const site = Astro.site ?? new URL('https://example.com');
 
 <style is:global>
   :root {
-    --bg: #f7f5f0;
+    --bg: #e8f3fc;
     --surface: #ffffff;
-    --ink: #16181d;
-    --muted: #5b616e;
-    --line: #e4e0d8;
-    --accent: #2747c9;
-    --accent-soft: #e6eafb;
+    --ink: #14202e;
+    --muted: #4e5d70;
+    --line: #cddff0;
+    --accent: #2350c4;
+    --accent-soft: #dce7fb;
     --warm: #d9562b;
     --radius: 18px;
     --max: 1120px;
@@ -58,25 +58,25 @@ const site = Astro.site ?? new URL('https://example.com');
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme='light']) {
-      --bg: #0f1115;
-      --surface: #171a21;
-      --ink: #ecebe7;
-      --muted: #9aa0ab;
-      --line: #262a33;
-      --accent: #8aa2ff;
-      --accent-soft: #1c2340;
+      --bg: #1a2742;
+      --surface: #223252;
+      --ink: #eef2f9;
+      --muted: #aab6cc;
+      --line: #344769;
+      --accent: #9db5ff;
+      --accent-soft: #2c3f68;
       --warm: #ff8a5c;
       color-scheme: dark;
     }
   }
   :root[data-theme='dark'] {
-    --bg: #0f1115;
-    --surface: #171a21;
-    --ink: #ecebe7;
-    --muted: #9aa0ab;
-    --line: #262a33;
-    --accent: #8aa2ff;
-    --accent-soft: #1c2340;
+    --bg: #1a2742;
+    --surface: #223252;
+    --ink: #eef2f9;
+    --muted: #aab6cc;
+    --line: #344769;
+    --accent: #9db5ff;
+    --accent-soft: #2c3f68;
     --warm: #ff8a5c;
     color-scheme: dark;
   }

@@ -34,8 +34,8 @@ export const projects: Project[] = [
     slug: 'mrs-chippy',
     name: 'Mrs. Chippy',
     year: '2026',
-    kind: { es: 'Profesional · Shackleton', en: 'Professional · Shackleton' },
-    role: { es: 'Desarrollo full stack en equipo', en: 'Full-stack development in a team' },
+    kind: { es: 'Profesional · Shackleton Innovation', en: 'Professional · Shackleton Innovation' },
+    role: { es: 'Desarrollo en equipo', en: 'Team development' },
     tagline: {
       es: 'Gestor de redes sociales con IA para el equipo de marketing: crear, programar y medir publicaciones de varios proyectos desde un solo sitio.',
       en: 'An AI-assisted social media manager for the marketing team: write, schedule and measure posts for several brands from one place.',
@@ -64,7 +64,7 @@ export const projects: Project[] = [
     slug: 'worsley',
     name: 'Worsley',
     year: '2026',
-    kind: { es: 'Profesional · Shackleton', en: 'Professional · Shackleton' },
+    kind: { es: 'Profesional · Shackleton Innovation', en: 'Professional · Shackleton Innovation' },
     role: { es: 'Desarrollo principal', en: 'Lead developer' },
     tagline: {
       es: 'Herramienta comercial que encuentra negocios locales, analiza su web, los puntúa y deja listo un primer mensaje. Siempre lo revisa y lo envía una persona.',
@@ -100,8 +100,8 @@ export const projects: Project[] = [
       en: 'Your video game library, with recommendations based on how much free time you have today.',
     },
     built: {
-      es: 'Aplicación full stack: React, Vite y Tailwind en el cliente; Node.js, Express y Prisma con MySQL en el servidor. Se alimenta de dos fuentes externas: RAWG para el catálogo y HowLongToBeat para las duraciones.',
-      en: 'Full-stack app: React, Vite and Tailwind on the client; Node.js, Express and Prisma with MySQL on the server. It pulls from two external sources: RAWG for the catalogue and HowLongToBeat for play times.',
+      es: 'Aplicación con cliente y servidor: React, Vite y Tailwind en el cliente; Node.js, Express y Prisma con MySQL en el servidor. Se alimenta de dos fuentes externas: RAWG para el catálogo y HowLongToBeat para las duraciones.',
+      en: 'Client–server app: React, Vite and Tailwind on the client; Node.js, Express and Prisma with MySQL on the server. It pulls from two external sources: RAWG for the catalogue and HowLongToBeat for play times.',
     },
     highlights: {
       es: [
@@ -158,12 +158,12 @@ export interface Entry {
 
 export const experience: Entry[] = [
   {
-    period: { es: '2026 – actualidad', en: '2026 – present' },
-    title: { es: 'Desarrollador web', en: 'Web developer' },
-    place: 'Shackleton',
+    period: { es: 'Sept. 2026 – actualidad', en: 'Sep 2026 – present' },
+    title: { es: 'Desarrollador web en prácticas', en: 'Web developer intern' },
+    place: 'Shackleton Innovation',
     text: {
-      es: 'Desarrollo de herramientas internas full stack (Mrs. Chippy, Worsley) con React, Node.js, MySQL y servicios en Python.',
-      en: 'Building full-stack internal tools (Mrs. Chippy, Worsley) with React, Node.js, MySQL and Python services.',
+      es: 'Desarrollo de herramientas internas para los equipos de marketing y ventas (Mrs. Chippy, Worsley) con React, Node.js, MySQL y servicios en Python.',
+      en: 'Building internal tools for the marketing and sales teams (Mrs. Chippy, Worsley) with React, Node.js, MySQL and Python services.',
     },
   },
   {
@@ -219,16 +219,16 @@ export const t = {
   es: {
     htmlLang: 'es',
     title: 'Hugo Rodríguez · Desarrollador web',
-    description: 'Portfolio de Hugo Rodríguez Barreiro, desarrollador web full stack con formación en empresa.',
+    description: 'Portfolio de Hugo Rodríguez Barreiro, desarrollador web con formación en empresa.',
     nav: { work: 'Proyectos', about: 'Sobre mí', contact: 'Contacto' },
     switchLang: 'EN',
     switchHref: '/en/',
     theme: 'Cambiar tema',
     hello: 'Hola, soy Hugo.',
-    role: 'Desarrollador web full stack',
+    role: 'Desarrollador web',
     sides: [
-      { label: 'Negocio', text: 'Licenciado en ADE. Antes de escribir código, pregunto para qué sirve y a quién le ahorra tiempo.' },
       { label: 'Código', text: 'Termino DAW y ya construyo herramientas reales con React, Node.js, MySQL y Python.' },
+      { label: 'Negocio', text: 'Licenciado en ADE. Antes de escribir código, pregunto para qué sirve y a quién le ahorra tiempo.' },
     ],
     intro: 'Hago aplicaciones web que un equipo usa cada día: claras, rápidas y fáciles de mantener.',
     ctaWork: 'Ver proyectos',
@@ -243,7 +243,7 @@ export const t = {
     aboutTitle: 'Sobre mí',
     about: [
       'Llegué a la programación desde la empresa. Estudié ADE y trabajé con contenidos y datos en plataformas web. Ahí vi que lo que más me gustaba era entender cómo funcionaban por dentro.',
-      'Ahora estoy terminando el Grado Superior en Desarrollo de Aplicaciones Web y trabajo como desarrollador en Shackleton. Busco un equipo donde aportar, aprender y seguir creciendo en proyectos reales.',
+      'Ahora estoy terminando el Grado Superior en Desarrollo de Aplicaciones Web y, desde septiembre, hago las prácticas como desarrollador en Shackleton Innovation. Busco un equipo donde aportar, aprender y seguir creciendo en proyectos reales.',
     ],
     expTitle: 'Experiencia',
     eduTitle: 'Formación',
@@ -255,16 +255,16 @@ export const t = {
   en: {
     htmlLang: 'en',
     title: 'Hugo Rodríguez · Web developer',
-    description: 'Portfolio of Hugo Rodríguez Barreiro, a full-stack web developer with a business background.',
+    description: 'Portfolio of Hugo Rodríguez Barreiro, a web developer with a business background.',
     nav: { work: 'Work', about: 'About', contact: 'Contact' },
     switchLang: 'ES',
     switchHref: '/',
     theme: 'Toggle theme',
     hello: 'Hi, I’m Hugo.',
-    role: 'Full-stack web developer',
+    role: 'Web developer',
     sides: [
-      { label: 'Business', text: 'Business graduate. Before writing code I ask what it’s for and whose time it saves.' },
       { label: 'Code', text: 'Finishing my web development diploma and already shipping real tools with React, Node.js, MySQL and Python.' },
+      { label: 'Business', text: 'Business graduate. Before writing code I ask what it’s for and whose time it saves.' },
     ],
     intro: 'I build web apps that teams use every day: clear, fast and easy to maintain.',
     ctaWork: 'See my work',
@@ -279,7 +279,7 @@ export const t = {
     aboutTitle: 'About',
     about: [
       'I came to programming from the business side. I studied Business Administration and worked with content and data on web platforms, where I realised what I enjoyed most was understanding how they worked under the hood.',
-      'I’m now finishing a Higher Diploma in Web Application Development and working as a developer at Shackleton. I’m looking for a team where I can contribute, learn and keep growing on real projects.',
+      'I’m now finishing a Higher Diploma in Web Application Development and, since September, interning as a developer at Shackleton Innovation. I’m looking for a team where I can contribute, learn and keep growing on real projects.',
     ],
     expTitle: 'Experience',
     eduTitle: 'Education',
