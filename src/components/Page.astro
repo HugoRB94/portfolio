@@ -107,13 +107,21 @@ const inIcon = '<svg class="brand" width="17" height="17" viewBox="0 0 24 24" fi
               </div>
             </div>
             <div class="p-side">
-              {p.image && <img class="p-img" src={p.image} alt="" loading="lazy" />}
               <h4>{s.howBuilt}</h4>
               <p>{p.built[lang]}</p>
               <ul class="ticks">
                 {p.highlights[lang].map((h) => <li>{h}</li>)}
               </ul>
             </div>
+            {p.images && (
+              <div class="shots">
+                {p.images.map((img) => (
+                  <a class="shot" href={img.src} target="_blank" rel="noopener">
+                    <img src={img.src} alt={img.alt[lang]} width="1440" height="900" loading="lazy" decoding="async" />
+                  </a>
+                ))}
+              </div>
+            )}
           </article>
         ))}
       </div>
@@ -283,7 +291,11 @@ const inIcon = '<svg class="brand" width="17" height="17" viewBox="0 0 24 24" fi
   .p-side { border-left: 1px solid var(--line); padding-left: 40px; }
   .p-side h4 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; }
   .p-side p { margin: 0; }
-  .p-img { border-radius: 12px; border: 1px solid var(--line); margin-bottom: 22px; }
+  .shots { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 8px; }
+  .shot { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); transition: transform .2s, box-shadow .2s; }
+  .shot:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -12px rgb(0 0 0 / .35); }
+  .shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+  .shot:only-child img { aspect-ratio: auto; }
   .ticks { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
   .ticks li { position: relative; padding-left: 26px; font-size: 15.5px; }
   .ticks li::before { content: ''; position: absolute; left: 2px; top: 9px; width: 10px; height: 10px; border-radius: 3px; background: var(--warm); rotate: 45deg; scale: .75; }
@@ -325,6 +337,7 @@ const inIcon = '<svg class="brand" width="17" height="17" viewBox="0 0 24 24" fi
   @media (max-width: 860px) {
     .project { grid-template-columns: 1fr; gap: 28px; padding: 26px 22px; }
     .p-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 26px; }
+    .shots { grid-template-columns: 1fr; gap: 12px; }
     .about { grid-template-columns: 1fr; gap: 40px; }
   }
   @media (max-width: 680px) {

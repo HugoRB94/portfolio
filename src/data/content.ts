@@ -23,7 +23,8 @@ export interface Project {
   highlights: { es: string[]; en: string[] };
   stack: string[];
   repo?: string;
-  image?: string;
+  // Capturas en public/img. Las de proyectos de empresa están hechas con datos de ejemplo.
+  images?: { src: string; alt: { es: string; en: string } }[];
   role?: { es: string; en: string };
 }
 
@@ -59,6 +60,10 @@ export const projects: Project[] = [
       ],
     },
     stack: ['React', 'Tailwind', 'Node.js', 'Express', 'Prisma', 'MySQL', 'Python', 'FastAPI', 'DeepSeek'],
+    images: [
+      { src: '/img/mrs-chippy-calendario.webp', alt: { es: 'Calendario editorial de Mrs. Chippy con posts programados en varias redes', en: 'Mrs. Chippy editorial calendar with posts scheduled across networks' } },
+      { src: '/img/mrs-chippy-analitica.webp', alt: { es: 'Panel de analítica de Mrs. Chippy con métricas por red y por temática', en: 'Mrs. Chippy analytics dashboard with metrics by network and topic' } },
+    ],
   },
   {
     slug: 'worsley',
@@ -89,6 +94,10 @@ export const projects: Project[] = [
       ],
     },
     stack: ['React', 'Tailwind', 'Leaflet', 'Node.js', 'Express', 'MySQL', 'Python', 'FastAPI'],
+    images: [
+      { src: '/img/worsley-tablero.webp', alt: { es: 'Tablero de Worsley con negocios de ejemplo por estado', en: 'Worsley board with sample businesses by status' } },
+      { src: '/img/worsley-mapa.webp', alt: { es: 'Mapa de Worsley con los negocios coloreados por puntuación', en: 'Worsley map with businesses coloured by score' } },
+    ],
   },
   {
     slug: 'hourplay',
@@ -117,6 +126,10 @@ export const projects: Project[] = [
     },
     stack: ['React', 'Tailwind', 'Node.js', 'Express', 'Prisma', 'MySQL', 'RAWG API'],
     repo: 'https://github.com/HugoRB94/HourPlay',
+    images: [
+      { src: '/img/hourplay-biblioteca.webp', alt: { es: 'Biblioteca de HourPlay con juegos, estados y progreso', en: 'HourPlay library with games, statuses and progress' } },
+      { src: '/img/hourplay-recomendador.webp', alt: { es: 'Recomendador de HourPlay sugiriendo un juego para dos horas', en: 'HourPlay recommender suggesting a game for two hours' } },
+    ],
   },
   {
     slug: 'thomasforever',
@@ -145,7 +158,9 @@ export const projects: Project[] = [
     },
     stack: ['Electron', 'PixiJS', 'ONNX Runtime', 'JavaScript'],
     repo: 'https://github.com/HugoRB94/ThomasForever',
-    image: '/img/thomasforever.png',
+    images: [
+      { src: '/img/thomasforever.webp', alt: { es: 'Thomas, la mascota de escritorio, sobre una ventana y en sus distintas poses', en: 'Thomas the desktop pet on top of a window and in its different poses' } },
+    ],
   },
 ];
 
