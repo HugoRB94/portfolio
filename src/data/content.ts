@@ -203,7 +203,7 @@ export const experience: Entry[] = [
 
 export const education: Entry[] = [
   {
-    period: { es: '2024 – actualidad', en: '2024 – present' },
+    period: { es: '2024 – 2026', en: '2024 – 2026' },
     title: { es: 'CFGS Desarrollo de Aplicaciones Web', en: 'Higher Diploma in Web Application Development' },
     place: 'ILERNA',
     text: {
@@ -242,7 +242,7 @@ export const t = {
     hello: 'Hola, soy Hugo.',
     role: 'Desarrollador web',
     sides: [
-      { label: 'Código', text: 'Estudiante de DAW. Me gusta llevar una idea de la base de datos a la pantalla y dejarla funcionando de verdad.' },
+      { label: 'Código', text: 'Técnico Superior en DAW. Me gusta llevar una idea de la base de datos a la pantalla y dejarla funcionando de verdad.' },
       { label: 'Negocio', text: 'Licenciado en ADE. Antes de escribir código, pregunto para qué sirve y a quién le ahorra tiempo.' },
     ],
     intro: 'Hago aplicaciones web que un equipo usa cada día: claras, rápidas y fáciles de mantener.',
@@ -258,7 +258,7 @@ export const t = {
     aboutTitle: 'Sobre mí',
     about: [
       'Llegué a la programación desde la empresa. Estudié ADE y trabajé con contenidos y datos en plataformas web. Ahí vi que lo que más me gustaba era entender cómo funcionaban por dentro.',
-      'Ahora estoy terminando el Grado Superior en Desarrollo de Aplicaciones Web y, desde septiembre, hago las prácticas como desarrollador en Shackleton Innovation. Busco un equipo donde aportar, aprender y seguir creciendo en proyectos reales.',
+      'Soy Técnico Superior en Desarrollo de Aplicaciones Web y, desde septiembre, hago las prácticas como desarrollador en Shackleton Innovation. Busco un equipo donde aportar, aprender y seguir creciendo en proyectos reales.',
     ],
     expTitle: 'Experiencia',
     eduTitle: 'Formación',
@@ -277,7 +277,7 @@ export const t = {
     hello: 'Hi, I’m Hugo.',
     role: 'Web developer',
     sides: [
-      { label: 'Code', text: 'Web development student. I like taking an idea from the database to the screen and leaving it working for real.' },
+      { label: 'Code', text: 'Web application developer by training. I like taking an idea from the database to the screen and leaving it working for real.' },
       { label: 'Business', text: 'Business graduate. Before writing code I ask what it’s for and whose time it saves.' },
     ],
     intro: 'I build web apps that teams use every day: clear, fast and easy to maintain.',
@@ -293,7 +293,7 @@ export const t = {
     aboutTitle: 'About',
     about: [
       'I came to programming from the business side. I studied Business Administration and worked with content and data on web platforms, where I realised what I enjoyed most was understanding how they worked under the hood.',
-      'I’m now finishing a Higher Diploma in Web Application Development and, since September, interning as a developer at Shackleton Innovation. I’m looking for a team where I can contribute, learn and keep growing on real projects.',
+      'I hold a Higher Diploma in Web Application Development and, since September, I’ve been interning as a developer at Shackleton Innovation. I’m looking for a team where I can contribute, learn and keep growing on real projects.',
     ],
     expTitle: 'Experience',
     eduTitle: 'Education',
