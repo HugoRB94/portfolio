@@ -17,6 +17,9 @@ const site = Astro.site ?? new URL('https://example.com');
     <meta property="og:description" content={s.description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={new URL(Astro.url.pathname, site)} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_GB' : 'es_ES'} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, site)} />
     <link rel="alternate" hreflang="es" href={new URL('/', site)} />
     <link rel="alternate" hreflang="en" href={new URL('/en/', site)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -49,7 +52,7 @@ const site = Astro.site ?? new URL('https://example.com');
     --line: #bfd5ea;
     --accent: #2350c4;
     --accent-soft: #dce7fb;
-    --warm: #c44a1e;
+    --warm: #a23b14;
     --radius: 18px;
     --max: 1120px;
     --display: 'Fraunces', Georgia, serif;
@@ -65,7 +68,7 @@ const site = Astro.site ?? new URL('https://example.com');
       --line: #344769;
       --accent: #9db5ff;
       --accent-soft: #2c3f68;
-      --warm: #ff8a5c;
+      --warm: #ff9570;
       color-scheme: dark;
     }
   }
@@ -77,7 +80,7 @@ const site = Astro.site ?? new URL('https://example.com');
     --line: #344769;
     --accent: #9db5ff;
     --accent-soft: #2c3f68;
-    --warm: #ff8a5c;
+    --warm: #ff9570;
     color-scheme: dark;
   }
 

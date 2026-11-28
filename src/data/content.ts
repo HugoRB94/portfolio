@@ -24,7 +24,7 @@ export interface Project {
   stack: string[];
   repo?: string;
   // Capturas en public/img. Las de proyectos de empresa están hechas con datos de ejemplo.
-  images?: { src: string; alt: { es: string; en: string } }[];
+  images?: { src: string; alt: { es: string; en: string }; width?: number; height?: number }[];
   role?: { es: string; en: string };
 }
 
@@ -39,15 +39,15 @@ export const projects: Project[] = [
     role: { es: 'Desarrollo en equipo', en: 'Team development' },
     tagline: {
       es: 'Gestor de redes sociales con IA para el equipo de marketing: crear, programar y medir publicaciones de varios proyectos desde un solo sitio.',
-      en: 'An AI-assisted social media manager for the marketing team: write, schedule and measure posts for several brands from one place.',
+      en: 'A social media manager that uses AI to help the marketing team: write, schedule and measure posts for several projects from one place.',
     },
     built: {
-      es: 'Frontend en React 19 con Vite y Tailwind v4. API en Node.js con Express y Prisma sobre MySQL, con tareas programadas (node-cron) que publican a su hora. Un microservicio en Python (FastAPI) se encarga de la IA con DeepSeek.',
-      en: 'React 19 frontend with Vite and Tailwind v4. Node.js API with Express and Prisma on MySQL, with scheduled jobs (node-cron) that publish on time. A Python microservice (FastAPI) handles the AI layer with DeepSeek.',
+      es: 'Frontend en React 19 con Vite y Tailwind v4. API en Node.js con Express y Prisma sobre MySQL, con tareas programadas que publican a su hora. Un microservicio en Python (FastAPI) se encarga de la IA con DeepSeek.',
+      en: 'React 19 frontend with Vite and Tailwind v4. Node.js API with Express and Prisma on MySQL, with scheduled jobs that publish on time. A Python microservice (FastAPI) handles the AI layer with DeepSeek.',
     },
     highlights: {
       es: [
-        'Publica en X, Facebook, Instagram, LinkedIn y en blogs a través de sus API',
+        'Publica en X, Facebook, Instagram, LinkedIn y en blogs a través de sus APIs',
         'La IA redacta, reescribe y adapta cada texto al tono y al límite de cada red',
         'Calendario compartido, tablero de tareas por proyecto y analítica de cada post',
         'Credenciales y tokens cifrados con AES-256-GCM y avisos por correo',
@@ -55,7 +55,7 @@ export const projects: Project[] = [
       en: [
         'Publishes to X, Facebook, Instagram, LinkedIn and blogs through their APIs',
         'AI drafts, rewrites and adapts each post to every network’s tone and limits',
-        'Shared calendar, per-project task board and per-post analytics',
+        'Shared calendar, task board for each project and analytics for each post',
         'Credentials and tokens encrypted with AES-256-GCM, plus email notifications',
       ],
     },
@@ -84,13 +84,13 @@ export const projects: Project[] = [
         'Cada puntuación se apoya en hechos comprobables, sin caja negra',
         'Cartera por comercial con reglas aplicadas en el servidor',
         'Vista de lista, tablero y mapa, pensada para el móvil e instalable como app',
-        'Informes en CSV y PDF, licitaciones públicas y un correo diario con los seguimientos',
+        'Informes en CSV y PDF, licitaciones públicas y un correo diario con las tareas pendientes',
       ],
       en: [
         'Every score is backed by verifiable facts, no black box',
-        'Per-salesperson portfolios with rules enforced on the server',
-        'List, board and map views, mobile-first and installable as an app',
-        'CSV and PDF reports, public tenders and a daily follow-up email',
+        'Individual sales portfolios with rules enforced on the server',
+        'List, board and map views, designed for mobile and installable as an app',
+        'CSV and PDF reports, public tenders and a daily email with the pending tasks',
       ],
     },
     stack: ['React', 'Tailwind', 'Leaflet', 'Node.js', 'Express', 'MySQL', 'Python', 'FastAPI'],
@@ -110,7 +110,7 @@ export const projects: Project[] = [
     },
     built: {
       es: 'Aplicación con cliente y servidor: React, Vite y Tailwind en el cliente; Node.js, Express y Prisma con MySQL en el servidor. Se alimenta de dos fuentes externas: RAWG para el catálogo y HowLongToBeat para las duraciones.',
-      en: 'Client–server app: React, Vite and Tailwind on the client; Node.js, Express and Prisma with MySQL on the server. It pulls from two external sources: RAWG for the catalogue and HowLongToBeat for play times.',
+      en: 'App with a client and a server: React, Vite and Tailwind on the client; Node.js, Express and Prisma with MySQL on the server. It pulls from two external sources: RAWG for the catalogue and HowLongToBeat for play times.',
     },
     highlights: {
       es: [
@@ -142,7 +142,7 @@ export const projects: Project[] = [
     },
     built: {
       es: 'Aplicación de escritorio con Electron y PixiJS para la animación. Quita el fondo de las fotos en el propio equipo con un modelo ONNX y detecta las ventanas de Windows con llamadas nativas (koffi). No usa cuentas ni servidores.',
-      en: 'Desktop app built with Electron, with PixiJS for animation. It removes photo backgrounds on-device with an ONNX model and tracks Windows windows through native calls (koffi). No accounts, no servers.',
+      en: 'Desktop app built with Electron, with PixiJS for animation. It removes photo backgrounds directly on the device with an ONNX model and tracks Windows windows through native calls (koffi). No accounts, no servers.',
     },
     highlights: {
       es: [
@@ -151,7 +151,7 @@ export const projects: Project[] = [
         'Todo se procesa en local: tus fotos no salen del equipo',
       ],
       en: [
-        'Transparent, click-through window',
+        'Transparent window that lets clicks through',
         'Reacts when you move, minimise or close windows',
         'Everything runs locally: your photos never leave your computer',
       ],
@@ -159,7 +159,7 @@ export const projects: Project[] = [
     stack: ['Electron', 'PixiJS', 'ONNX Runtime', 'JavaScript'],
     repo: 'https://github.com/HugoRB94/ThomasForever',
     images: [
-      { src: '/img/thomasforever.webp', alt: { es: 'Thomas, la mascota de escritorio, sobre una ventana y en sus distintas poses', en: 'Thomas the desktop pet on top of a window and in its different poses' } },
+      { src: '/img/thomasforever.webp', alt: { es: 'Thomas, la mascota de escritorio, sobre una ventana y en sus distintas poses', en: 'Thomas the desktop pet on top of a window and in its different poses' }, width: 1280, height: 900 },
     ],
   },
 ];
@@ -173,7 +173,7 @@ export interface Entry {
 
 export const experience: Entry[] = [
   {
-    period: { es: 'Sept. 2026 – actualidad', en: 'Sep 2026 – present' },
+    period: { es: 'Sept. 2026 – feb. 2027', en: 'Sep 2026 – Feb 2027' },
     title: { es: 'Desarrollador web en prácticas', en: 'Web developer intern' },
     place: 'Shackleton Innovation',
     text: {
@@ -182,21 +182,12 @@ export const experience: Entry[] = [
     },
   },
   {
-    period: { es: '2021 – actualidad', en: '2021 – present' },
+    period: { es: '2021 – sept. 2026', en: '2021 – Sep 2026' },
     title: { es: 'Gestor de contenidos web', en: 'Web content manager' },
     place: 'Retabet',
     text: {
       es: 'Carga, actualización y validación de contenidos y datos deportivos en la plataforma web. Control de calidad y resolución de errores e inconsistencias, con plazos ajustados.',
       en: 'Loading, updating and validating sports content and data on the web platform. Quality control and fixing errors and inconsistencies under tight deadlines.',
-    },
-  },
-  {
-    period: { es: '2021 – actualidad', en: '2021 – present' },
-    title: { es: 'Dependiente especializado', en: 'Specialist sales assistant' },
-    place: 'Decathlon',
-    text: {
-      es: 'Asesoramiento personalizado, gestión de stock y trabajo en equipo orientado a objetivos.',
-      en: 'Personalised customer advice, stock management and goal-driven teamwork.',
     },
   },
 ];
@@ -207,8 +198,8 @@ export const education: Entry[] = [
     title: { es: 'CFGS Desarrollo de Aplicaciones Web', en: 'Higher Diploma in Web Application Development' },
     place: 'ILERNA',
     text: {
-      es: 'Front-end y back-end, programación orientada a objetos, bases de datos, interfaces y despliegue, con criterios de usabilidad, accesibilidad y seguridad.',
-      en: 'Front-end and back-end, object-oriented programming, databases, interfaces and deployment, with a focus on usability, accessibility and security.',
+      es: 'Frontend y backend, programación orientada a objetos, bases de datos, interfaces y despliegue, con criterios de usabilidad, accesibilidad y seguridad.',
+      en: 'Frontend and backend development, programming with objects, databases, interfaces and deployment, with a focus on usability, accessibility and security.',
     },
   },
   {
@@ -217,7 +208,7 @@ export const education: Entry[] = [
     place: 'Universidad de Extremadura',
     text: {
       es: 'Finanzas, contabilidad, marketing y análisis de procesos: una visión global del negocio.',
-      en: 'Finance, accounting, marketing and process analysis: a big-picture view of business.',
+      en: 'Finance, accounting, marketing and process analysis: a global view of the business.',
     },
   },
 ];
@@ -225,7 +216,7 @@ export const education: Entry[] = [
 export const skills = {
   code: ['JavaScript', 'React', 'Node.js', 'Express', 'PHP', 'Java', 'Python', 'HTML', 'CSS', 'Tailwind', 'MySQL', 'Prisma', 'Git'],
   other: {
-    es: ['LLM aplicados al desarrollo', 'Diseño responsive', 'Depuración', 'Microsoft 365', 'Inglés B2'],
+    es: ['Modelos de lenguaje aplicados al desarrollo', 'Diseño responsive', 'Depuración', 'Microsoft 365', 'Inglés B2'],
     en: ['LLMs in software development', 'Responsive design', 'Debugging', 'Microsoft 365', 'English B2'],
   },
 };
@@ -234,7 +225,7 @@ export const t = {
   es: {
     htmlLang: 'es',
     title: 'Hugo Rodríguez · Desarrollador web',
-    description: 'Portfolio de Hugo Rodríguez Barreiro, desarrollador web con formación en empresa.',
+    description: 'Portfolio de Hugo Rodríguez Barreiro, desarrollador web con formación en administración de empresas.',
     nav: { work: 'Proyectos', about: 'Sobre mí', contact: 'Contacto' },
     switchLang: 'EN',
     switchHref: '/en/',
@@ -242,8 +233,8 @@ export const t = {
     hello: 'Hola, soy Hugo.',
     role: 'Desarrollador web',
     sides: [
-      { label: 'Código', text: 'Técnico Superior en DAW. Me gusta llevar una idea de la base de datos a la pantalla y dejarla funcionando de verdad.' },
-      { label: 'Negocio', text: 'Licenciado en ADE. Antes de escribir código, pregunto para qué sirve y a quién le ahorra tiempo.' },
+      { label: 'Código', text: 'Técnico Superior en DAW. Me gusta llevar una idea de la base de datos a la pantalla y dejarla lista para producción.' },
+      { label: 'Negocio', text: 'Graduado en ADE. Antes de escribir código, pregunto para qué sirve y a quién le ahorra tiempo.' },
     ],
     intro: 'Hago aplicaciones web que un equipo usa cada día: claras, rápidas y fáciles de mantener.',
     ctaWork: 'Ver proyectos',
@@ -258,20 +249,20 @@ export const t = {
     aboutTitle: 'Sobre mí',
     about: [
       'Llegué a la programación desde la empresa. Estudié ADE y trabajé con contenidos y datos en plataformas web. Ahí vi que lo que más me gustaba era entender cómo funcionaban por dentro.',
-      'Soy Técnico Superior en Desarrollo de Aplicaciones Web y, desde septiembre, hago las prácticas como desarrollador en Shackleton Innovation. Busco un equipo donde aportar, aprender y seguir creciendo en proyectos reales.',
+      'Soy Técnico Superior en Desarrollo de Aplicaciones Web y estoy en busca de un equipo donde aportar, aprender y seguir creciendo en proyectos reales.',
     ],
     expTitle: 'Experiencia',
     eduTitle: 'Formación',
     skillsTitle: 'Herramientas',
     contactTitle: '¿Tomamos un café?',
     contactLead: 'Si tienes un puesto, un proyecto o una pregunta, escríbeme.',
-    catQuote: 'Miau. Traducción: superviso su trabajo a diario, normalmente desde el teclado. Puedo dar fe de que es constante, aprende rápido y cuida cada detalle. Mi única queja: a veces el código va antes que mi comida. Lo recomiendo sin reservas.',
+    catQuote: '¡Miau! ¡Miau! ¡Miau! Traducción: superviso su trabajo a diario, normalmente desde el teclado. Puedo dar fe de que es constante, aprende rápido y cuida cada detalle. Mi única queja: a veces el código va antes que mi comida. Lo recomiendo sin reservas.',
     catSign: 'Thomas · Supervisor de calidad',
   },
   en: {
     htmlLang: 'en',
     title: 'Hugo Rodríguez · Web developer',
-    description: 'Portfolio of Hugo Rodríguez Barreiro, a web developer with a business background.',
+    description: 'Portfolio of Hugo Rodríguez Barreiro, a web developer with a background in business administration.',
     nav: { work: 'Work', about: 'About', contact: 'Contact' },
     switchLang: 'ES',
     switchHref: '/',
@@ -279,7 +270,7 @@ export const t = {
     hello: 'Hi, I’m Hugo.',
     role: 'Web developer',
     sides: [
-      { label: 'Code', text: 'Web application developer by training. I like taking an idea from the database to the screen and leaving it working for real.' },
+      { label: 'Code', text: 'Web application developer by training. I like taking an idea from the database to the screen and leaving it ready for production.' },
       { label: 'Business', text: 'Business graduate. Before writing code I ask what it’s for and whose time it saves.' },
     ],
     intro: 'I build web apps that teams use every day: clear, fast and easy to maintain.',
@@ -295,14 +286,14 @@ export const t = {
     aboutTitle: 'About',
     about: [
       'I came to programming from the business side. I studied Business Administration and worked with content and data on web platforms, where I realised what I enjoyed most was understanding how they worked under the hood.',
-      'I hold a Higher Diploma in Web Application Development and, since September, I’ve been interning as a developer at Shackleton Innovation. I’m looking for a team where I can contribute, learn and keep growing on real projects.',
+      'I hold a Higher Diploma in Web Application Development and I’m looking for a team where I can contribute, learn and keep growing on real projects.',
     ],
     expTitle: 'Experience',
     eduTitle: 'Education',
     skillsTitle: 'Toolkit',
     contactTitle: 'Fancy a coffee?',
     contactLead: 'Got a role, a project or a question? Drop me a line.',
-    catQuote: 'Meow. Translation: I review his work every day, usually from the keyboard. I can vouch that he’s consistent, learns fast and cares about every detail. My only complaint: sometimes the code comes before my dinner. Highly recommended.',
+    catQuote: 'Meow! Meow! Meow! Translation: I review his work every day, usually from the keyboard. I can vouch that he’s consistent, learns fast and cares about every detail. My only complaint: sometimes the code comes before my dinner. Highly recommended.',
     catSign: 'Thomas · Quality Supervisor',
   },
 } as const;
