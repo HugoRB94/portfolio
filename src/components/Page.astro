@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import Base from './Base.astro';
+import ThomasReview from './ThomasReview.astro';
 import { t, profile, projects, experience, education, skills, type Lang } from '../data/content';
 import { getPublicRepos } from '../lib/github';
 
@@ -45,12 +46,24 @@ const inIcon = '<svg class="brand" width="17" height="17" viewBox="0 0 24 24" fi
     <!-- PORTADA -->
     <section class="hero wrap">
       <div class="hero-head">
-        <div class="avatar" aria-hidden={!hasPhoto}>
-          {hasPhoto ? <img src={profile.photo} alt={profile.name} width="120" height="120" /> : <span>{initials}</span>}
-        </div>
-        <div>
+        <div class="hero-text">
           <p class="eyebrow">{s.role}</p>
           <h1>{s.hello}</h1>
+          <p class="intro">{s.intro}</p>
+          <div class="ctas">
+            <a class="btn primary" href="#work">{s.ctaWork} <span aria-hidden="true">↓</span></a>
+            <a class="btn" href={`mailto:${profile.email}`}>{s.ctaContact}</a>
+            <a class="btn ghost" href={githubUrl} rel="me"><Fragment set:html={ghIcon} />GitHub</a>
+            {profile.linkedin && <a class="btn ghost" href={profile.linkedin} rel="me"><Fragment set:html={inIcon} />LinkedIn</a>}
+          </div>
+          <a class="teaser" href="#review">
+            <img src="/img/thomas-face.webp" alt={s.teaserAlt} width="120" height="120" />
+            <span>{s.teaser}</span>
+            <strong>{s.teaserLink} <span aria-hidden="true">↓</span></strong>
+          </a>
+        </div>
+        <div class:list={['portrait', { empty: !hasPhoto }]} aria-hidden={hasPhoto ? undefined : 'true'}>
+          {hasPhoto ? <img src={profile.photo} alt={s.photoAlt} width="880" height="1100" fetchpriority="high" /> : <span>{initials}</span>}
         </div>
       </div>
 
@@ -62,14 +75,6 @@ const inIcon = '<svg class="brand" width="17" height="17" viewBox="0 0 24 24" fi
           </div>
         ))}
         <span class="split-mark" aria-hidden="true">+</span>
-      </div>
-
-      <p class="intro">{s.intro}</p>
-      <div class="ctas">
-        <a class="btn primary" href="#work">{s.ctaWork} <span aria-hidden="true">↓</span></a>
-        <a class="btn" href={`mailto:${profile.email}`}>{s.ctaContact}</a>
-        <a class="btn ghost" href={githubUrl} rel="me"><Fragment set:html={ghIcon} />GitHub</a>
-        {profile.linkedin && <a class="btn ghost" href={profile.linkedin} rel="me"><Fragment set:html={inIcon} />LinkedIn</a>}
       </div>
     </section>
 
@@ -192,13 +197,7 @@ const inIcon = '<svg class="brand" width="17" height="17" viewBox="0 0 24 24" fi
     <!-- CONTACTO -->
     <section id="contact" class="wrap section contact">
       <h2>{s.contactTitle}</h2>
-      <figure class="cat-row">
-        <img class="cat" src="/img/thomas.webp" alt={lang === 'es' ? 'Thomas, mi gato, maullando' : 'Thomas, my cat, meowing'} width="245" height="252" loading="lazy" />
-        <blockquote class="bubble">
-          <p>{s.catQuote}</p>
-          <cite>— {s.catSign}</cite>
-        </blockquote>
-      </figure>
+      <ThomasReview lang={lang} />
       <p>{s.contactLead}</p>
       <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
       <div class="ctas center">
@@ -258,10 +257,11 @@ const inIcon = '<svg class="brand" width="17" height="17" viewBox="0 0 24 24" fi
 
   /* Portada */
   .hero { padding-top: 72px; padding-bottom: 40px; }
-  .hero-head { display: flex; align-items: center; gap: 28px; }
-  .avatar { flex: none; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; background: var(--accent); color: #fff; display: grid; place-items: center; font: 700 40px var(--display); box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--line); }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .eyebrow { margin: 0 0 6px; color: var(--muted); font-weight: 500; letter-spacing: 0.02em; }
+  .hero-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 280px); align-items: center; gap: 56px; }
+  .portrait { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 24px 48px -24px rgb(0 0 0 / .35); }
+  .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; }
+  .portrait.empty { display: grid; place-items: center; aspect-ratio: 4 / 5; background: var(--accent); color: var(--bg); font: 700 96px var(--display); }
+  .eyebrow { margin: 0 0 14px; color: var(--warm); font-family: var(--display); font-weight: 600; font-size: clamp(25px, 3.2vw, 36px); line-height: 1.1; letter-spacing: -0.015em; }
   h1 { font-family: var(--display); font-weight: 600; font-size: clamp(48px, 9vw, 104px); line-height: 0.95; letter-spacing: -0.035em; margin: 0; }
 
   .split { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-top: 56px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
@@ -271,9 +271,17 @@ const inIcon = '<svg class="brand" width="17" height="17" viewBox="0 0 24 24" fi
   .side p { margin: 16px 0 0; font-family: var(--display); font-size: clamp(20px, 2.2vw, 26px); line-height: 1.3; letter-spacing: -0.01em; }
   .split-mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 40px; height: 40px; border-radius: 50%; background: var(--warm); color: #fff; display: grid; place-items: center; font: 600 22px var(--sans); }
 
-  .intro { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 640px; margin: 40px 0 0; }
+  .intro { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 640px; margin: 32px 0 0; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .ctas.center { justify-content: center; }
+  /* Invitación a bajar hasta el informe de Thomas */
+  .teaser { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 6px 16px 6px 6px; border: 1px dashed var(--line); border-radius: 999px; color: var(--muted); font-size: 14.5px; text-decoration: none; transition: border-color .15s, color .15s; }
+  .teaser img { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--surface); object-fit: cover; transition: transform .3s ease; }
+  .teaser strong { color: var(--warm); font-weight: 600; white-space: nowrap; }
+  .teaser:hover { color: var(--ink); border-color: var(--warm); }
+  .teaser:hover img { transform: rotate(-10deg) scale(1.08); }
+  .teaser:hover strong span { display: inline-block; animation: nudge .6s ease-in-out infinite alternate; }
+  @keyframes nudge { to { transform: translateY(3px); } }
   .btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; font-weight: 600; font-size: 15px; transition: transform .15s, border-color .15s; }
   .btn:hover { transform: translateY(-1px); border-color: var(--ink); }
   .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
@@ -341,19 +349,6 @@ const inIcon = '<svg class="brand" width="17" height="17" viewBox="0 0 24 24" fi
   /* Contacto */
   .contact { text-align: center; padding-bottom: 40px; }
   .contact h2 { font-size: clamp(32px, 9.4vw, 96px); white-space: nowrap; }
-  .cat-row { display: flex; align-items: center; justify-content: center; gap: 22px; max-width: 620px; margin: 28px auto 8px; text-align: left; }
-  .cat { flex: none; width: 92px; height: auto; filter: drop-shadow(0 10px 12px rgb(0 0 0 / .18)); transform-origin: 50% 100%; transition: transform .3s ease; }
-  .cat:hover { transform: rotate(-4deg) scale(1.05); }
-  .bubble { position: relative; margin: 0; padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
-  .bubble::before { content: ''; position: absolute; left: -9px; top: 50%; width: 16px; height: 16px; background: var(--surface); border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: translateY(-50%) rotate(45deg); }
-  .bubble p { margin: 0; font-size: 15.5px; line-height: 1.55; }
-  .bubble cite { display: block; margin-top: 10px; font-style: normal; font-size: 13px; font-weight: 600; color: var(--warm); }
-  @media (max-width: 680px) {
-    .cat-row { gap: 16px; }
-    .cat { width: 64px; }
-    .bubble { padding: 14px 16px; }
-    .bubble p { font-size: 14.5px; }
-  }
   .contact > p { color: var(--muted); font-size: 19px; margin: 16px 0 24px; }
   .mail { display: inline-block; font-family: var(--display); font-size: clamp(22px, 4.5vw, 44px); letter-spacing: -0.02em; text-decoration: none; border-bottom: 3px solid var(--warm); overflow-wrap: anywhere; }
   .mail:hover { color: var(--warm); }
@@ -367,10 +362,12 @@ const inIcon = '<svg class="brand" width="17" height="17" viewBox="0 0 24 24" fi
   .p-side p,
   .ticks li,
   .about-text > p,
-  .timeline p,
-  .bubble p { text-align: justify; hyphens: none; }
+  .timeline p { text-align: justify; hyphens: none; }
 
   /* Móvil */
+  @media (max-width: 960px) {
+    .hero-head { grid-template-columns: minmax(0, 1fr) clamp(190px, 27vw, 280px); gap: 32px; }
+  }
   @media (max-width: 860px) {
     .project { grid-template-columns: 1fr; gap: 28px; padding: 26px 22px; }
     .p-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 26px; }
@@ -381,8 +378,10 @@ const inIcon = '<svg class="brand" width="17" height="17" viewBox="0 0 24 24" fi
     nav { display: none; }
     .tools { margin-left: auto; }
     .hero { padding-top: 40px; }
-    .hero-head { flex-direction: column; align-items: flex-start; gap: 20px; }
-    .avatar { width: 88px; height: 88px; font-size: 30px; }
+    .hero-head { grid-template-columns: 1fr; gap: 36px; }
+    .teaser { border-radius: 18px; font-size: 14px; }
+    .portrait { width: 100%; max-width: 280px; }
+    .portrait img, .portrait.empty { aspect-ratio: 8 / 7; }
     .split { grid-template-columns: 1fr; margin-top: 36px; }
     .split-mark { display: none; }
     .side { padding: 24px 22px 26px; }
