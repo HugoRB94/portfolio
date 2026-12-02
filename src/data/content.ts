@@ -159,7 +159,8 @@ export const projects: Project[] = [
     stack: ['Electron', 'PixiJS', 'ONNX Runtime', 'JavaScript'],
     repo: 'https://github.com/HugoRB94/ThomasForever',
     images: [
-      { src: '/img/thomasforever.webp', alt: { es: 'Thomas, la mascota de escritorio, sobre una ventana y en sus distintas poses', en: 'Thomas the desktop pet on top of a window and in its different poses' }, width: 1280, height: 900 },
+      { src: '/img/thomasforever-escritorio.webp', alt: { es: 'Escritorio de Windows con Thomas sentado encima de una ventana, otro caminando y otro durmiendo en una esquina', en: 'Windows desktop with Thomas sitting on top of a window, another walking and another sleeping in a corner' }, width: 1280, height: 800 },
+      { src: '/img/thomasforever-poses.webp', alt: { es: 'Las cuatro poses de Thomas: sentado, maullando, caminando y durmiendo', en: 'Thomas’s four poses: sitting, meowing, walking and sleeping' }, width: 1280, height: 800 },
     ],
   },
 ];

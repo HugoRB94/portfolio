@@ -378,7 +378,14 @@ const inIcon = '<svg class="brand" width="17" height="17" viewBox="0 0 24 24" fi
     nav { display: none; }
     .tools { margin-left: auto; }
     .hero { padding-top: 40px; }
-    .hero-head { grid-template-columns: 1fr; gap: 36px; }
+    /* En móvil la foto va justo debajo del nombre: el bloque de texto se «abre» y se reordena. */
+    .hero-head { grid-template-columns: 1fr; gap: 0; }
+    .hero-text { display: contents; }
+    .hero-head h1 { order: 1; }
+    .portrait { order: 2; margin-top: 24px; }
+    .intro { order: 3; margin-top: 24px; }
+    .ctas { order: 4; }
+    .teaser { order: 5; justify-self: start; }
     .teaser { border-radius: 18px; font-size: 14px; }
     .portrait { width: 100%; max-width: 280px; }
     .portrait img, .portrait.empty { aspect-ratio: 8 / 7; }
